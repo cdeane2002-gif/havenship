@@ -1,0 +1,878 @@
+{
+  "league_id": "1389372609086382080",
+  "season": "2026",
+  "week": 13,
+  "captured_at": "2026-12-04T14:18:37.437Z",
+  "matchups": [
+    {
+      "matchup_id": 1,
+      "teams": [
+        {
+          "roster_id": 2,
+          "manager_name": "rorydeane",
+          "points": 106.75,
+          "starters": [
+            {
+              "player_id": "13004",
+              "name": "Alysson",
+              "position": "F",
+              "club": "AVL",
+              "points": 7
+            },
+            {
+              "player_id": "1091",
+              "name": "Morgan Rogers",
+              "position": "M",
+              "club": "CHE",
+              "points": 19
+            },
+            {
+              "player_id": "3213",
+              "name": "Kiernan Dewsbury-Hall",
+              "position": "M",
+              "club": "EVE",
+              "points": 4.5
+            },
+            {
+              "player_id": "1962",
+              "name": "Mikkel Damsgaard",
+              "position": "M",
+              "club": "BRE",
+              "points": 3
+            },
+            {
+              "player_id": "2674",
+              "name": "Ronald Araujo",
+              "position": "D",
+              "club": "LIV",
+              "points": 5.5
+            },
+            {
+              "player_id": "10494",
+              "name": "Trai Hume",
+              "position": "D",
+              "club": "SUN",
+              "points": 10.75
+            },
+            {
+              "player_id": "1827",
+              "name": "James Hill",
+              "position": "D",
+              "club": "BOU",
+              "points": 20.5
+            },
+            {
+              "player_id": "11182",
+              "name": "Robin Roefs",
+              "position": "GK",
+              "club": "SUN",
+              "points": 4.75
+            },
+            {
+              "player_id": "1118",
+              "name": "Youri Tielemans",
+              "position": "M",
+              "club": "MUN",
+              "points": 6.5
+            },
+            {
+              "player_id": "14938",
+              "name": "Semi Ajayi",
+              "position": "D",
+              "club": "HUL",
+              "points": 8.25
+            },
+            {
+              "player_id": "2165",
+              "name": "Eberechi Eze",
+              "position": "M",
+              "club": "ARS",
+              "points": 17
+            }
+          ]
+        },
+        {
+          "roster_id": 1,
+          "manager_name": "DamardiacArrest_02",
+          "points": 70,
+          "starters": [
+            {
+              "player_id": "1721",
+              "name": "Erling Haaland",
+              "position": "F",
+              "club": "MCI",
+              "points": 14
+            },
+            {
+              "player_id": "1654",
+              "name": "Alex Iwobi",
+              "position": "M",
+              "club": "FUL",
+              "points": 5.5
+            },
+            {
+              "player_id": "14930",
+              "name": "Regan Slater",
+              "position": "M",
+              "club": "HUL",
+              "points": 3
+            },
+            {
+              "player_id": "7590",
+              "name": "Johan Manzambi",
+              "position": "M",
+              "club": "AVL",
+              "points": 5
+            },
+            {
+              "player_id": "1904",
+              "name": "Malo Gusto",
+              "position": "D",
+              "club": "CHE",
+              "points": -0.75
+            },
+            {
+              "player_id": "1707",
+              "name": "Matheus Nunes",
+              "position": "D",
+              "club": "MCI",
+              "points": 16.25
+            },
+            {
+              "player_id": "1849",
+              "name": "Kostas Tsimikas",
+              "position": "D",
+              "club": "LIV",
+              "points": 1
+            },
+            {
+              "player_id": "12055",
+              "name": "Konstantinos Tzolakis",
+              "position": "GK",
+              "club": "HUL",
+              "points": 6.5
+            },
+            {
+              "player_id": "13386",
+              "name": "Rayan",
+              "position": "F",
+              "club": "BOU",
+              "points": 8
+            },
+            {
+              "player_id": "1989",
+              "name": "James Garner",
+              "position": "M",
+              "club": "EVE",
+              "points": 6.5
+            },
+            {
+              "player_id": "14935",
+              "name": "Mohamed Belloumi",
+              "position": "F",
+              "club": "HUL",
+              "points": 7
+            }
+          ]
+        }
+      ],
+      "report": null
+    },
+    {
+      "matchup_id": 2,
+      "teams": [
+        {
+          "roster_id": 5,
+          "manager_name": "roryosullivann",
+          "points": 80.5,
+          "starters": [
+            {
+              "player_id": "1269",
+              "name": "William Osula",
+              "position": "F",
+              "club": "NEW",
+              "points": -2
+            },
+            {
+              "player_id": "1930",
+              "name": "Kevin Schade",
+              "position": "M",
+              "club": "BRE",
+              "points": 9
+            },
+            {
+              "player_id": "2514",
+              "name": "João Gomes",
+              "position": "M",
+              "club": "AVL",
+              "points": 13.5
+            },
+            {
+              "player_id": "2520",
+              "name": "Pedro Neto",
+              "position": "M",
+              "club": "CHE",
+              "points": 15
+            },
+            {
+              "player_id": "3224",
+              "name": "James Justin",
+              "position": "D",
+              "club": "LEE",
+              "points": -1.75
+            },
+            {
+              "player_id": "2417",
+              "name": "Ben White",
+              "position": "D",
+              "club": "ARS",
+              "points": 12
+            },
+            {
+              "player_id": "2183",
+              "name": "Marc Guéhi",
+              "position": "D",
+              "club": "MCI",
+              "points": 13
+            },
+            {
+              "player_id": "1031",
+              "name": "James Trafford",
+              "position": "GK",
+              "club": "LEE",
+              "points": -1.75
+            },
+            {
+              "player_id": "10540",
+              "name": "Ethan Ampadu",
+              "position": "M",
+              "club": "LEE",
+              "points": 8.5
+            },
+            {
+              "player_id": "1714",
+              "name": "Jack Grealish",
+              "position": "M",
+              "club": "EVE",
+              "points": 6
+            },
+            {
+              "player_id": "4901",
+              "name": "Viktor Gyökeres",
+              "position": "F",
+              "club": "ARS",
+              "points": 9
+            }
+          ]
+        },
+        {
+          "roster_id": 6,
+          "manager_name": "gorgz123",
+          "points": 42.75,
+          "starters": [
+            {
+              "player_id": "10118",
+              "name": "Junior Kroupi",
+              "position": "F",
+              "club": "BOU",
+              "points": 3.5
+            },
+            {
+              "player_id": "1781",
+              "name": "Bruno Guimarães",
+              "position": "M",
+              "club": "ARS",
+              "points": 4.5
+            },
+            {
+              "player_id": "1838",
+              "name": "Alex Scott",
+              "position": "M",
+              "club": "BOU",
+              "points": 10
+            },
+            {
+              "player_id": "1806",
+              "name": "Elliot Anderson",
+              "position": "M",
+              "club": "MCI",
+              "points": 3.5
+            },
+            {
+              "player_id": "10755",
+              "name": "Tarik Muharemovic",
+              "position": "D",
+              "club": "LEE",
+              "points": 4
+            },
+            {
+              "player_id": "4270",
+              "name": "Maxim De Cuyper",
+              "position": "D",
+              "club": "BHA",
+              "points": 8.75
+            },
+            {
+              "player_id": "3950",
+              "name": "Riccardo Calafiori",
+              "position": "D",
+              "club": "ARS",
+              "points": 0
+            },
+            {
+              "player_id": "1850",
+              "name": "Alisson Becker",
+              "position": "GK",
+              "club": "LIV",
+              "points": 0
+            },
+            {
+              "player_id": "11474",
+              "name": "Mamadou Sangaré",
+              "position": "M",
+              "club": "BRE",
+              "points": 4
+            },
+            {
+              "player_id": "1494",
+              "name": "Pedro Porro",
+              "position": "D",
+              "club": "TOT",
+              "points": 2
+            },
+            {
+              "player_id": "9139",
+              "name": "Igor Jesus",
+              "position": "F",
+              "club": "NFO",
+              "points": 2.5
+            }
+          ]
+        }
+      ],
+      "report": null
+    },
+    {
+      "matchup_id": 3,
+      "teams": [
+        {
+          "roster_id": 4,
+          "manager_name": "seanjordan44",
+          "points": 133.75,
+          "starters": [
+            {
+              "player_id": "4049",
+              "name": "Evanilson",
+              "position": "F",
+              "club": "BOU",
+              "points": 0
+            },
+            {
+              "player_id": "4864",
+              "name": "Florian Wirtz",
+              "position": "M",
+              "club": "LIV",
+              "points": 28.5
+            },
+            {
+              "player_id": "1232",
+              "name": "Kobbie Mainoo",
+              "position": "M",
+              "club": "MUN",
+              "points": 7.5
+            },
+            {
+              "player_id": "1011",
+              "name": "Morgan Gibbs-White",
+              "position": "M",
+              "club": "NFO",
+              "points": 24.5
+            },
+            {
+              "player_id": "14896",
+              "name": "Bobby Thomas",
+              "position": "D",
+              "club": "COV",
+              "points": 17.5
+            },
+            {
+              "player_id": "1008",
+              "name": "Neco Williams",
+              "position": "D",
+              "club": "NFO",
+              "points": 5.5
+            },
+            {
+              "player_id": "5242",
+              "name": "António Silva",
+              "position": "D",
+              "club": "BOU",
+              "points": 14.75
+            },
+            {
+              "player_id": "7993",
+              "name": "Zion Suzuki",
+              "position": "GK",
+              "club": "AVL",
+              "points": 8
+            },
+            {
+              "player_id": "8595",
+              "name": "Emmanuel Emegha",
+              "position": "F",
+              "club": "CHE",
+              "points": 8.5
+            },
+            {
+              "player_id": "1012",
+              "name": "Anthony Elanga",
+              "position": "M",
+              "club": "NEW",
+              "points": 10.5
+            },
+            {
+              "player_id": "6624",
+              "name": "Rio Ngumoha",
+              "position": "F",
+              "club": "LIV",
+              "points": 8.5
+            }
+          ]
+        },
+        {
+          "roster_id": 8,
+          "manager_name": "LiamCotter",
+          "points": 99.5,
+          "starters": [
+            {
+              "player_id": "1274",
+              "name": "Oliver McBurnie",
+              "position": "F",
+              "club": "HUL",
+              "points": 14.5
+            },
+            {
+              "player_id": "1886",
+              "name": "Moisés Caicedo",
+              "position": "M",
+              "club": "CHE",
+              "points": 0
+            },
+            {
+              "player_id": "1649",
+              "name": "Josh King",
+              "position": "M",
+              "club": "FUL",
+              "points": 2
+            },
+            {
+              "player_id": "2885",
+              "name": "Shea Charles",
+              "position": "M",
+              "club": "FUL",
+              "points": 14
+            },
+            {
+              "player_id": "3875",
+              "name": "Stephen Mfuni",
+              "position": "D",
+              "club": "COV",
+              "points": 19
+            },
+            {
+              "player_id": "3516",
+              "name": "Sepp van den Berg",
+              "position": "D",
+              "club": "BRE",
+              "points": 2.5
+            },
+            {
+              "player_id": "1789",
+              "name": "Lewis Hall",
+              "position": "D",
+              "club": "NEW",
+              "points": 3
+            },
+            {
+              "player_id": "5108",
+              "name": "Antonín Kinsky",
+              "position": "GK",
+              "club": "TOT",
+              "points": 4.5
+            },
+            {
+              "player_id": "4166",
+              "name": "Chema Andrés",
+              "position": "M",
+              "club": "BHA",
+              "points": 8.5
+            },
+            {
+              "player_id": "1766",
+              "name": "Harvey Barnes",
+              "position": "M",
+              "club": "NEW",
+              "points": 28
+            },
+            {
+              "player_id": "1909",
+              "name": "Nicolas Jackson",
+              "position": "F",
+              "club": "AVL",
+              "points": 3.5
+            }
+          ]
+        }
+      ],
+      "report": null
+    },
+    {
+      "matchup_id": 4,
+      "teams": [
+        {
+          "roster_id": 3,
+          "manager_name": "cilliandeane",
+          "points": 112,
+          "starters": [
+            {
+              "player_id": "1786",
+              "name": "Alexander Isak",
+              "position": "F",
+              "club": "LIV",
+              "points": 0
+            },
+            {
+              "player_id": "3768",
+              "name": "Daichi Kamada",
+              "position": "M",
+              "club": "CRY",
+              "points": 5.5
+            },
+            {
+              "player_id": "1500",
+              "name": "James Maddison",
+              "position": "M",
+              "club": "TOT",
+              "points": 0
+            },
+            {
+              "player_id": "1114",
+              "name": "John McGinn",
+              "position": "M",
+              "club": "AVL",
+              "points": 6.5
+            },
+            {
+              "player_id": "1874",
+              "name": "Virgil van Dijk",
+              "position": "D",
+              "club": "LIV",
+              "points": 11.75
+            },
+            {
+              "player_id": "12050",
+              "name": "Costinha",
+              "position": "D",
+              "club": "BHA",
+              "points": 18
+            },
+            {
+              "player_id": "2047",
+              "name": "Jan Paul van Hecke",
+              "position": "D",
+              "club": "TOT",
+              "points": 5
+            },
+            {
+              "player_id": "2053",
+              "name": "Bart Verbruggen",
+              "position": "GK",
+              "club": "BHA",
+              "points": 20.25
+            },
+            {
+              "player_id": "1571",
+              "name": "Diego Gómez",
+              "position": "M",
+              "club": "BHA",
+              "points": 13.5
+            },
+            {
+              "player_id": "4884",
+              "name": "Nordi Mukiele",
+              "position": "D",
+              "club": "SUN",
+              "points": 14.5
+            },
+            {
+              "player_id": "1922",
+              "name": "Cole Palmer",
+              "position": "M",
+              "club": "CHE",
+              "points": 17
+            }
+          ]
+        },
+        {
+          "roster_id": 9,
+          "manager_name": "billynev02",
+          "points": 105.25,
+          "starters": [
+            {
+              "player_id": "6611",
+              "name": "Víctor Muñoz",
+              "position": "F",
+              "club": "LIV",
+              "points": 14.5
+            },
+            {
+              "player_id": "1213",
+              "name": "Bruno Fernandes",
+              "position": "M",
+              "club": "MUN",
+              "points": 1.5
+            },
+            {
+              "player_id": "8614",
+              "name": "Sorba Thomas",
+              "position": "F",
+              "club": "HUL",
+              "points": 15
+            },
+            {
+              "player_id": "2164",
+              "name": "Daniel Muñoz",
+              "position": "D",
+              "club": "NFO",
+              "points": 10.75
+            },
+            {
+              "player_id": "3297",
+              "name": "Pep Chavarría",
+              "position": "D",
+              "club": "CHE",
+              "points": 1.25
+            },
+            {
+              "player_id": "3512",
+              "name": "Ian Maatsen",
+              "position": "D",
+              "club": "AVL",
+              "points": 4.25
+            },
+            {
+              "player_id": "4130",
+              "name": "Ferdi Kadıoğlu",
+              "position": "D",
+              "club": "BHA",
+              "points": 19.75
+            },
+            {
+              "player_id": "4374",
+              "name": "Gianluigi Donnarumma",
+              "position": "GK",
+              "club": "MCI",
+              "points": 11.25
+            },
+            {
+              "player_id": "2415",
+              "name": "Martin Ødegaard",
+              "position": "M",
+              "club": "ARS",
+              "points": 10
+            },
+            {
+              "player_id": "2959",
+              "name": "Nobel Mendy",
+              "position": "D",
+              "club": "HUL",
+              "points": 8.5
+            },
+            {
+              "player_id": "3041",
+              "name": "Yéremy Pino",
+              "position": "M",
+              "club": "CRY",
+              "points": 8.5
+            }
+          ]
+        }
+      ],
+      "report": null
+    },
+    {
+      "matchup_id": 5,
+      "teams": [
+        {
+          "roster_id": 10,
+          "manager_name": "SeanMyers",
+          "points": 105.75,
+          "starters": [
+            {
+              "player_id": "1994",
+              "name": "Dominic Calvert-Lewin",
+              "position": "F",
+              "club": "LEE",
+              "points": 1
+            },
+            {
+              "player_id": "14900",
+              "name": "Jack Rudoni",
+              "position": "M",
+              "club": "COV",
+              "points": 31
+            },
+            {
+              "player_id": "1834",
+              "name": "Dango Ouattara",
+              "position": "M",
+              "club": "BRE",
+              "points": 25
+            },
+            {
+              "player_id": "3653",
+              "name": "Jaidon Anthony",
+              "position": "M",
+              "club": "BRE",
+              "points": 7
+            },
+            {
+              "player_id": "8744",
+              "name": "Jérémy Jacquet",
+              "position": "D",
+              "club": "LIV",
+              "points": 8.75
+            },
+            {
+              "player_id": "1878",
+              "name": "Andy Robertson",
+              "position": "D",
+              "club": "TOT",
+              "points": 2
+            },
+            {
+              "player_id": "7858",
+              "name": "Nico Elvedi",
+              "position": "D",
+              "club": "LEE",
+              "points": -1.5
+            },
+            {
+              "player_id": "16100",
+              "name": "Lukás Hornícek",
+              "position": "GK",
+              "club": "NEW",
+              "points": 2.5
+            },
+            {
+              "player_id": "2051",
+              "name": "Pascal Groß",
+              "position": "M",
+              "club": "BHA",
+              "points": 12.5
+            },
+            {
+              "player_id": "1716",
+              "name": "Jérémy Doku",
+              "position": "M",
+              "club": "MCI",
+              "points": 11
+            },
+            {
+              "player_id": "1923",
+              "name": "Noni Madueke",
+              "position": "M",
+              "club": "ARS",
+              "points": 7.5
+            }
+          ]
+        },
+        {
+          "roster_id": 7,
+          "manager_name": "Patrickchess",
+          "points": 85.75,
+          "starters": [
+            {
+              "player_id": "1836",
+              "name": "Dominic Solanke",
+              "position": "F",
+              "club": "TOT",
+              "points": 0
+            },
+            {
+              "player_id": "3778",
+              "name": "Iliman Ndiaye",
+              "position": "F",
+              "club": "MCI",
+              "points": 13
+            },
+            {
+              "player_id": "2046",
+              "name": "Julio Enciso",
+              "position": "M",
+              "club": "IPS",
+              "points": 7.5
+            },
+            {
+              "player_id": "1865",
+              "name": "Dominik Szoboszlai",
+              "position": "M",
+              "club": "LIV",
+              "points": 9
+            },
+            {
+              "player_id": "8738",
+              "name": "Adrien Truffert",
+              "position": "D",
+              "club": "BOU",
+              "points": 13.25
+            },
+            {
+              "player_id": "9599",
+              "name": "Luka Vuskovic",
+              "position": "D",
+              "club": "BHA",
+              "points": 12.75
+            },
+            {
+              "player_id": "1009",
+              "name": "Murillo",
+              "position": "D",
+              "club": "NFO",
+              "points": 7.75
+            },
+            {
+              "player_id": "2399",
+              "name": "David Raya",
+              "position": "GK",
+              "club": "ARS",
+              "points": 6.75
+            },
+            {
+              "player_id": "1795",
+              "name": "Sandro Tonali",
+              "position": "M",
+              "club": "TOT",
+              "points": 2
+            },
+            {
+              "player_id": "2408",
+              "name": "Gabriel Magalhães",
+              "position": "D",
+              "club": "ARS",
+              "points": 4.75
+            },
+            {
+              "player_id": "2160",
+              "name": "Mohammed Kudus",
+              "position": "M",
+              "club": "TOT",
+              "points": 8
+            }
+          ]
+        }
+      ],
+      "report": null
+    }
+  ]
+}
