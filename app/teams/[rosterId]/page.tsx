@@ -43,6 +43,7 @@ function timeMachineBadge(label: string, use: TimeMachineUse) {
                 : ""}
             </p>
           )}
+          {use.note && <p className="mt-0.5 text-xs text-fg-muted">{use.note}</p>}
         </>
       ) : (
         <p className="mt-1 font-semibold text-fg-secondary">Available</p>

@@ -14,6 +14,22 @@ export interface TimeMachineUse {
   week?: number;
   swappedOutPlayer?: string;
   swappedInPlayer?: string;
+  note?: string;
+}
+
+/** Every team-week where a Time Machine swap (and any house-rule bonus bundled into it) was
+ * applied, as "season-week-rosterId" keys. These weeks' totals are artificially adjusted, so
+ * all-time score leaderboards exclude them. */
+export function getAdjustedTeamWeekKeys(): Set<string> {
+  const keys = new Set<string>();
+  for (const [rosterId, status] of Object.entries(readTimeMachineData())) {
+    for (const use of [status.before19, status.after19]) {
+      if (use.used && use.season !== undefined && use.week !== undefined) {
+        keys.add(`${use.season}-${use.week}-${rosterId}`);
+      }
+    }
+  }
+  return keys;
 }
 
 export interface TimeMachineStatus {

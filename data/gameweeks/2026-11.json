@@ -268,7 +268,7 @@
         {
           "roster_id": 6,
           "manager_name": "gorgz123",
-          "points": 89.25,
+          "points": 111.25,
           "starters": [
             {
               "player_id": "10118",
@@ -285,11 +285,11 @@
               "points": 0
             },
             {
-              "player_id": "11474",
-              "name": "Mamadou Sangaré",
+              "player_id": "2165",
+              "name": "Eberechi Eze",
               "position": "M",
-              "club": "BRE",
-              "points": 0
+              "club": "ARS",
+              "points": 22
             },
             {
               "player_id": "1806",

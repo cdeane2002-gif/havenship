@@ -7,6 +7,7 @@ import {
   teamNameForUser,
 } from "./sleeper";
 import { getAllGameweekData } from "./gameweek";
+import { getAdjustedTeamWeekKeys } from "./time-machine";
 import type { SleeperRoster, SleeperUser } from "./types";
 
 export interface SeasonRecordsData {
@@ -156,6 +157,7 @@ export function longestWinStreaks(seasons: SeasonRecordsData[], limit = 10): Str
 export interface SingleWeekScoreEntry {
   season: string;
   week: number;
+  rosterId: number;
   managerName: string;
   points: number;
 }
@@ -174,6 +176,7 @@ function allSingleWeekScores(seasons: SeasonRecordsData[]): SingleWeekScoreEntry
           entries.push({
             season: s.season,
             week: gw.week,
+            rosterId: team.roster_id,
             managerName: team.manager_name,
             points: team.points,
           });
@@ -184,8 +187,13 @@ function allSingleWeekScores(seasons: SeasonRecordsData[]): SingleWeekScoreEntry
   return entries;
 }
 
+/** Highest single-week team scores, excluding any team-week where a Time Machine swap (and
+ * the house-rule bonuses bundled into it, e.g. the +100 goal + red card) was applied — those
+ * totals are artificially adjusted, so they shouldn't count as a genuine record. */
 export function topSingleWeekScores(seasons: SeasonRecordsData[], limit = 10): SingleWeekScoreEntry[] {
+  const adjusted = getAdjustedTeamWeekKeys();
   return allSingleWeekScores(seasons)
+    .filter((e) => !adjusted.has(`${e.season}-${e.week}-${e.rosterId}`))
     .sort((a, b) => b.points - a.points)
     .slice(0, limit);
 }

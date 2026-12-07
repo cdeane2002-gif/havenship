@@ -58,5 +58,30 @@
     "after19": {
       "used": false
     }
+  },
+  "6": {
+    "before19": {
+      "used": true,
+      "season": "2026",
+      "week": 11,
+      "swappedOutPlayer": "Mamadou Sangaré",
+      "swappedInPlayer": "Eberechi Eze"
+    },
+    "after19": {
+      "used": false
+    }
+  },
+  "5": {
+    "before19": {
+      "used": true,
+      "season": "2026",
+      "week": 12,
+      "swappedOutPlayer": "Olivier Boscagli",
+      "swappedInPlayer": "Justin Kluivert",
+      "note": "Kluivert's 108.50 includes the +100 goal + red card bonus"
+    },
+    "after19": {
+      "used": false
+    }
   }
 }

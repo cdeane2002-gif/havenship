@@ -442,7 +442,7 @@
         {
           "roster_id": 5,
           "manager_name": "roryosullivann",
-          "points": 87.5,
+          "points": 199.5,
           "starters": [
             {
               "player_id": "1269",
@@ -473,11 +473,11 @@
               "points": 17
             },
             {
-              "player_id": "4361",
-              "name": "Olivier Boscagli",
-              "position": "D",
-              "club": "BHA",
-              "points": -3.5
+              "player_id": "1816",
+              "name": "Justin Kluivert",
+              "position": "M",
+              "club": "BOU",
+              "points": 108.5
             },
             {
               "player_id": "3224",
