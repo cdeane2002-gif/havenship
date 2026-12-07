@@ -166,13 +166,19 @@ export interface SingleWeekScoreEntry {
  * One entry per team per captured (finalized) gameweek — only ever reads committed
  * data/gameweeks/*.json, never a live in-progress week, so these records reflect final
  * results only. Shared by topSingleWeekScores and worstSingleWeekXI.
+ *
+ * Team-weeks where a Time Machine swap (and any house-rule bonus bundled into it, e.g. the
+ * +100 goal + red card) was applied are left out: those totals are artificially adjusted, so
+ * they don't count towards any single-gameweek leaderboard.
  */
 function allSingleWeekScores(seasons: SeasonRecordsData[]): SingleWeekScoreEntry[] {
+  const adjusted = getAdjustedTeamWeekKeys();
   const entries: SingleWeekScoreEntry[] = [];
   for (const s of seasons) {
     for (const gw of getAllGameweekData(s.season)) {
       for (const matchup of gw.matchups) {
         for (const team of matchup.teams) {
+          if (adjusted.has(`${s.season}-${gw.week}-${team.roster_id}`)) continue;
           entries.push({
             season: s.season,
             week: gw.week,
@@ -187,13 +193,8 @@ function allSingleWeekScores(seasons: SeasonRecordsData[]): SingleWeekScoreEntry
   return entries;
 }
 
-/** Highest single-week team scores, excluding any team-week where a Time Machine swap (and
- * the house-rule bonuses bundled into it, e.g. the +100 goal + red card) was applied — those
- * totals are artificially adjusted, so they shouldn't count as a genuine record. */
 export function topSingleWeekScores(seasons: SeasonRecordsData[], limit = 10): SingleWeekScoreEntry[] {
-  const adjusted = getAdjustedTeamWeekKeys();
   return allSingleWeekScores(seasons)
-    .filter((e) => !adjusted.has(`${e.season}-${e.week}-${e.rosterId}`))
     .sort((a, b) => b.points - a.points)
     .slice(0, limit);
 }
@@ -292,13 +293,23 @@ export interface WinMarginEntry {
   margin: number;
 }
 
+/** Skips any match where either side's total was adjusted (Time Machine / house-rule bonus):
+ * an inflated winner or loser both distort the margin, so the match isn't a genuine result
+ * for this leaderboard. */
 export function biggestWinMargins(seasons: SeasonRecordsData[], limit = 10): WinMarginEntry[] {
+  const adjusted = getAdjustedTeamWeekKeys();
   const entries: WinMarginEntry[] = [];
   for (const s of seasons) {
     for (const gw of getAllGameweekData(s.season)) {
       for (const matchup of gw.matchups) {
         if (matchup.teams.length !== 2) continue; // skip byes
         const [a, b] = matchup.teams;
+        if (
+          adjusted.has(`${s.season}-${gw.week}-${a.roster_id}`) ||
+          adjusted.has(`${s.season}-${gw.week}-${b.roster_id}`)
+        ) {
+          continue;
+        }
         const winner = a.points >= b.points ? a : b;
         const loser = a.points >= b.points ? b : a;
         entries.push({
