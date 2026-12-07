@@ -83,5 +83,17 @@
     "after19": {
       "used": false
     }
+  },
+  "9": {
+    "before19": {
+      "used": true,
+      "season": "2026",
+      "week": 13,
+      "swappedOutPlayer": "Pep Chavarría",
+      "swappedInPlayer": "Bradley Barcola"
+    },
+    "after19": {
+      "used": false
+    }
   }
 }

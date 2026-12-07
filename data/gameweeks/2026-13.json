@@ -616,7 +616,7 @@
         {
           "roster_id": 9,
           "manager_name": "billynev02",
-          "points": 105.25,
+          "points": 118,
           "starters": [
             {
               "player_id": "6611",
@@ -647,11 +647,11 @@
               "points": 10.75
             },
             {
-              "player_id": "3297",
-              "name": "Pep Chavarría",
-              "position": "D",
-              "club": "CHE",
-              "points": 1.25
+              "player_id": "4382",
+              "name": "Bradley Barcola",
+              "position": "F",
+              "club": "LIV",
+              "points": 14
             },
             {
               "player_id": "3512",
