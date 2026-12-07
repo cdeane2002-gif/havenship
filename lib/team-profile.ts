@@ -4,7 +4,15 @@
 // names can change season to season, roster_id doesn't within this league's history.
 
 import { getAllSeasons, getAllGameweekData } from "./gameweek";
+import { getAdjustedTeamWeekKeys } from "./time-machine";
 import type { GameweekTeam } from "./gameweek-schemas";
+
+// The Showcase cards (Hero, Nearly, Best/Worst Week) skip any team-week where a Time Machine
+// swap (and any bundled house-rule bonus, e.g. the +100 goal + red card) was applied — those
+// totals are artificially adjusted, so they don't count as a genuine highlight.
+function adjustedKey(season: string, week: number, rosterId: number): string {
+  return `${season}-${week}-${rosterId}`;
+}
 
 export interface TeamMatchResult {
   season: string;
@@ -150,10 +158,12 @@ export interface HeroEntry {
 /** The single highest individual gameweek score by any of this roster's OWN starters, ever —
  * not the team total, one player's line in one week. null with no captured matches yet. */
 export function getHero(rosterId: number): HeroEntry | null {
+  const adjusted = getAdjustedTeamWeekKeys();
   let best: HeroEntry | null = null;
 
   for (const season of getAllSeasons()) {
     for (const gw of getAllGameweekData(season)) {
+      if (adjusted.has(adjustedKey(season, gw.week, rosterId))) continue;
       for (const matchup of gw.matchups) {
         const mine = matchup.teams.find((t) => t.roster_id === rosterId);
         if (!mine) continue;
@@ -188,11 +198,18 @@ export interface NearlyEntry {
 
 /** This roster's narrowest win — the smallest winning margin among every match it's actually
  * won. null until it has at least one win (a near-loss doesn't count; this is about scraping
- * a win, not almost getting one). */
+ * a win, not almost getting one). Skips matches where either side's total was adjusted, since
+ * an inflated total on either side distorts the margin. */
 export function getClosestWin(rosterId: number): NearlyEntry | null {
+  const adjusted = getAdjustedTeamWeekKeys();
   const wins = getTeamMatchHistory(rosterId).filter(
     (m): m is TeamMatchResult & { opponentRosterId: number; opponentName: string; opponentPoints: number } =>
-      m.result === "W" && !m.isBye && m.opponentRosterId !== null && m.opponentPoints !== null
+      m.result === "W" &&
+      !m.isBye &&
+      m.opponentRosterId !== null &&
+      m.opponentPoints !== null &&
+      !adjusted.has(adjustedKey(m.season, m.week, rosterId)) &&
+      !adjusted.has(adjustedKey(m.season, m.week, m.opponentRosterId))
   );
   if (wins.length === 0) return null;
 
@@ -229,12 +246,15 @@ function toWeekEntry(match: TeamMatchResult): WeekEntry {
   };
 }
 
-/** This roster's highest team total in a single captured gameweek, ever. null with no
- * captured matches yet. */
+/** This roster's highest team total in a single captured gameweek, ever (adjusted weeks
+ * excluded). null with no qualifying weeks yet. */
 export function getBestWeek(rosterId: number): WeekEntry | null {
-  const history = getTeamMatchHistory(rosterId);
-  if (history.length === 0) return null;
-  return toWeekEntry([...history].sort((a, b) => b.points - a.points)[0]);
+  const adjusted = getAdjustedTeamWeekKeys();
+  const genuine = getTeamMatchHistory(rosterId).filter(
+    (m) => !adjusted.has(adjustedKey(m.season, m.week, rosterId))
+  );
+  if (genuine.length === 0) return null;
+  return toWeekEntry([...genuine].sort((a, b) => b.points - a.points)[0]);
 }
 
 /** This roster's lowest team total in a single captured gameweek, ever. Excludes an exact
@@ -243,7 +263,10 @@ export function getBestWeek(rosterId: number): WeekEntry | null {
  * yet rather than a genuinely disastrous week (e.g. a future week captured/fetched before its
  * fixtures kick off). null with no qualifying weeks yet. */
 export function getWorstWeek(rosterId: number): WeekEntry | null {
-  const played = getTeamMatchHistory(rosterId).filter((m) => m.points > 0);
+  const adjusted = getAdjustedTeamWeekKeys();
+  const played = getTeamMatchHistory(rosterId).filter(
+    (m) => m.points > 0 && !adjusted.has(adjustedKey(m.season, m.week, rosterId))
+  );
   if (played.length === 0) return null;
   return toWeekEntry([...played].sort((a, b) => a.points - b.points)[0]);
 }
