@@ -119,8 +119,12 @@ export interface ArchenemyEntry {
 
 /** The single opposing player who has scored the most cumulative points against this roster,
  * across every match it's ever played — not per-opponent, just whoever's hurt them the most
- * in total. null if this roster has no captured matches yet. */
+ * in total. null if this roster has no captured matches yet. Skips weeks where the OPPONENT's
+ * lineup was adjusted (Time Machine swap / house-rule bonus) — a substituted-in player's
+ * points, or a +100 bonus, didn't genuinely score against this roster. (The match's win/loss
+ * still counts in the head-to-head opponent records, since the swap really can decide it.) */
 export function getArchenemy(rosterId: number): ArchenemyEntry | null {
+  const adjusted = getAdjustedTeamWeekKeys();
   const pointsByPlayer = new Map<string, { name: string; points: number }>();
 
   for (const season of getAllSeasons()) {
@@ -130,6 +134,7 @@ export function getArchenemy(rosterId: number): ArchenemyEntry | null {
         if (!mine) continue;
         const opponent = matchup.teams.find((t) => t.roster_id !== rosterId);
         if (!opponent) continue;
+        if (adjusted.has(adjustedKey(season, gw.week, opponent.roster_id))) continue;
 
         for (const starter of opponent.starters) {
           const existing = pointsByPlayer.get(starter.player_id);
