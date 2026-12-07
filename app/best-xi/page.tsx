@@ -4,6 +4,7 @@ import { getLiveGameweekData } from "@/lib/gameweek-live";
 import { computeBestXI } from "@/lib/best-xi";
 import { getBonusPlayersForWeek } from "@/lib/house-rule-bonuses";
 import { PlayerLink } from "@/components/PlayerLink";
+import { WeekSelect } from "@/components/WeekSelect";
 
 export default async function BestXIPage({
   searchParams,
@@ -89,22 +90,17 @@ export default async function BestXIPage({
         )}
       </header>
 
-      <div className="mb-6 flex flex-wrap gap-1.5">
-        {availableWeeks.map((w) => (
-          <a
-            key={w}
-            href={`/best-xi?week=${w}`}
-            className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-              w === week
-                ? "bg-page-bestxi/20 text-page-bestxi"
-                : "bg-surface-row text-fg-secondary hover:bg-surface-border"
-            }`}
-          >
-            GW{w}
-            {w === currentWeek ? " •" : ""}
-          </a>
-        ))}
-      </div>
+      <WeekSelect
+        options={[...availableWeeks]
+          .sort((a, b) => b - a)
+          .map((w) => ({
+            value: String(w),
+            label: `GW${w}${w === currentWeek ? " (live)" : ""}`,
+            href: `/best-xi?week=${w}`,
+          }))}
+        selected={String(week)}
+        accentClass="text-page-bestxi"
+      />
 
       {isLiveWeek && (
         <div className="mb-4 flex items-center gap-1.5 text-xs font-medium text-page-results">

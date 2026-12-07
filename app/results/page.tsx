@@ -4,6 +4,7 @@ import { getAllSeasons, getAvailableWeeks, getGameweekData } from "@/lib/gamewee
 import { getLiveGameweekData } from "@/lib/gameweek-live";
 import { PlayerLink } from "@/components/PlayerLink";
 import { SeasonSelect } from "@/components/SeasonSelect";
+import { WeekSelect } from "@/components/WeekSelect";
 import type { GameweekTeam } from "@/lib/gameweek-schemas";
 
 function TeamRow({
@@ -148,22 +149,17 @@ export default async function ResultsPage({
         <h1 className="text-2xl font-bold tracking-tight text-fg-primary sm:text-3xl">Results</h1>
       </header>
 
-      <div className="mb-6 flex flex-wrap gap-1.5">
-        {availableWeeks.map((w) => (
-          <a
-            key={w}
-            href={`/results?season=${selectedSeason}&week=${w}`}
-            className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-              w === week
-                ? "bg-page-results/20 text-page-results"
-                : "bg-surface-row text-fg-secondary hover:bg-surface-border"
-            }`}
-          >
-            GW{w}
-            {w === currentWeek ? " •" : ""}
-          </a>
-        ))}
-      </div>
+      <WeekSelect
+        options={[...availableWeeks]
+          .sort((a, b) => b - a)
+          .map((w) => ({
+            value: String(w),
+            label: `GW${w}${isCurrentSeason && w === currentWeek ? " (live)" : ""}`,
+            href: `/results?season=${selectedSeason}&week=${w}`,
+          }))}
+        selected={String(week)}
+        accentClass="text-page-results"
+      />
 
       {isLiveWeek && (
         <div className="mb-4 flex items-center gap-1.5 text-xs font-medium text-page-results">

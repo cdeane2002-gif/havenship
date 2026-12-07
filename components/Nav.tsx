@@ -7,6 +7,10 @@ import { usePathname } from "next/navigation";
 // devices/fonts) with each page's accent (see app/globals.css's --color-page-* tokens) marking
 // the active link. Positioned as a fixed bottom bar on mobile and a sticky top bar on desktop
 // via responsive classes on the same markup, rather than two separate nav components.
+//
+// On phones all seven tabs share the width equally (a 7-column grid with a viewport-scaled
+// font) instead of scrolling sideways — a scrolling bar hid the last tabs off-screen in
+// portrait, so some pages were only reachable by rotating the phone.
 export const NAV_ITEMS = [
   { href: "/", label: "Standings", accent: "text-page-standings", accentBorder: "border-page-standings" },
   { href: "/results", label: "Results", accent: "text-page-results", accentBorder: "border-page-results" },
@@ -22,17 +26,15 @@ export default function Nav() {
   if (NAV_ITEMS.length < 2) return null;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-surface-border bg-surface-page/95 backdrop-blur supports-[backdrop-filter]:bg-surface-page/80 sm:sticky sm:top-0 sm:bottom-auto sm:border-t-0 sm:border-b">
-      <ul
-        className="flex items-stretch overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] sm:mx-auto sm:max-w-4xl sm:justify-center sm:overflow-visible sm:px-6"
-      >
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-surface-border bg-surface-page/95 backdrop-blur supports-[backdrop-filter]:bg-surface-page/80 pb-[env(safe-area-inset-bottom)] sm:sticky sm:top-0 sm:bottom-auto sm:border-t-0 sm:border-b sm:pb-0">
+      <ul className="grid grid-cols-7 items-stretch sm:mx-auto sm:flex sm:max-w-4xl sm:justify-center sm:px-6">
         {NAV_ITEMS.map((item) => {
           const active = pathname === item.href;
           return (
-            <li key={item.href} className="shrink-0">
+            <li key={item.href} className="min-w-0 sm:shrink-0">
               <Link
                 href={item.href}
-                className={`flex items-center border-t-2 px-3.5 py-3 text-[13px] font-medium transition-colors sm:border-t-0 sm:border-b-2 sm:px-4 sm:py-4 sm:text-sm ${
+                className={`flex h-full items-center justify-center whitespace-nowrap border-t-2 px-0.5 py-3.5 text-center text-[clamp(9.5px,2.7vw,12px)] font-medium tracking-tight transition-colors sm:border-t-0 sm:border-b-2 sm:px-4 sm:py-4 sm:text-sm sm:tracking-normal ${
                   active
                     ? `${item.accent} ${item.accentBorder}`
                     : "border-transparent text-fg-secondary hover:text-fg-primary"
@@ -44,9 +46,6 @@ export default function Nav() {
           );
         })}
       </ul>
-      {/* Visual hint that there's more to scroll to on mobile — the fixed-position + touch
-          horizontal scroll combo is easy to miss without one. */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface-page to-transparent sm:hidden" />
     </nav>
   );
 }

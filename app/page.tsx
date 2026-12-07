@@ -20,6 +20,7 @@ import { getStandingsThroughWeek, type HistoricalStandingsRow } from "@/lib/stan
 import { buildWeeklyHeadlines, type Headline } from "@/lib/headlines";
 import { recentForm } from "@/lib/theme";
 import { StandingsTable } from "@/components/StandingsTable";
+import { WeekSelect, type WeekOption } from "@/components/WeekSelect";
 import { FeaturedWeekStrip } from "@/components/FeaturedWeekStrip";
 import type { GameweekFile, GameweekMatchup } from "@/lib/gameweek-schemas";
 import type { SleeperRoster, SleeperUser } from "@/lib/types";
@@ -75,32 +76,19 @@ function WeekToggle({
   selectedWeek: number | null;
 }) {
   if (capturedWeeks.length === 0) return null;
+  const options: WeekOption[] = [
+    { value: "live", label: "Live", href: "/" },
+    ...[...capturedWeeks]
+      .sort((a, b) => b - a)
+      .map((w) => ({ value: String(w), label: `GW${w}`, href: `/?week=${w}` })),
+  ];
   return (
-    <div className="mb-6 flex flex-wrap gap-1.5">
-      <Link
-        href="/"
-        className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-          selectedWeek === null
-            ? "bg-page-standings/20 text-page-standings"
-            : "bg-surface-row text-fg-secondary hover:bg-surface-border"
-        }`}
-      >
-        Live
-      </Link>
-      {capturedWeeks.map((w) => (
-        <a
-          key={w}
-          href={`/?week=${w}`}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-            selectedWeek === w
-              ? "bg-page-standings/20 text-page-standings"
-              : "bg-surface-row text-fg-secondary hover:bg-surface-border"
-          }`}
-        >
-          GW{w}
-        </a>
-      ))}
-    </div>
+    <WeekSelect
+      options={options}
+      selected={selectedWeek === null ? "live" : String(selectedWeek)}
+      accentClass="text-page-standings"
+      label="View"
+    />
   );
 }
 

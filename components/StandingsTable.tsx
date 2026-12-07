@@ -102,11 +102,41 @@ export function StandingsTable({
 
   return (
     <>
+      {/* Phones: PA/Diff/Avg/Form columns are hidden to fit the screen, so sorting by any stat
+          lives in this dropdown instead of the column headers. */}
+      <div className="mb-2 flex items-center gap-2 sm:hidden">
+        <label className="flex min-w-0 flex-1 items-center gap-2">
+          <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-fg-muted">
+            Sort
+          </span>
+          <select
+            value={sortKey}
+            onChange={(e) => handleSort(e.target.value as SortKey)}
+            className="min-w-0 flex-1 rounded border border-surface-border bg-surface-row px-3 py-2.5 text-sm font-medium text-page-standings"
+          >
+            <option value="rank">Standings</option>
+            <option value="pf">Points For</option>
+            <option value="pa">Points Against</option>
+            <option value="diff">Points Difference</option>
+            <option value="avg">Average per game</option>
+          </select>
+        </label>
+        {sortKey !== "rank" && (
+          <button
+            type="button"
+            onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+            aria-label={sortDir === "asc" ? "Sorted ascending — tap for descending" : "Sorted descending — tap for ascending"}
+            className="shrink-0 rounded border border-surface-border bg-surface-row px-3.5 py-2.5 text-sm font-medium text-page-standings"
+          >
+            {sortDir === "asc" ? "▲" : "▼"}
+          </button>
+        )}
+      </div>
       <div className="overflow-x-auto overscroll-x-contain rounded-lg border border-surface-border [-webkit-overflow-scrolling:touch]">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full text-sm sm:min-w-[640px]">
           <thead>
             <tr className="border-b border-surface-border bg-surface-row text-left text-xs uppercase tracking-wide text-fg-muted">
-              <th className="px-3 py-2 font-medium">
+              <th className="px-2 py-2 font-medium sm:px-3">
                 <SortableHeader
                   label="#"
                   sortKey="rank"
@@ -116,21 +146,21 @@ export function StandingsTable({
                   align="left"
                 />
               </th>
-              <th className="px-3 py-2 font-medium">Team</th>
-              <th className="px-3 py-2 text-center font-medium">W-L-D</th>
-              <th className="px-3 py-2 text-right font-medium">
+              <th className="px-1 py-2 font-medium sm:px-3">Team</th>
+              <th className="px-2 py-2 text-center font-medium sm:px-3">W-L-D</th>
+              <th className="px-2 py-2 text-right font-medium sm:px-3">
                 <SortableHeader label="PF" sortKey="pf" activeKey={sortKey} direction={sortDir} onSort={handleSort} />
               </th>
-              <th className="px-3 py-2 text-right font-medium">
+              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">
                 <SortableHeader label="PA" sortKey="pa" activeKey={sortKey} direction={sortDir} onSort={handleSort} />
               </th>
-              <th className="px-3 py-2 text-right font-medium">
+              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">
                 <SortableHeader label="Diff" sortKey="diff" activeKey={sortKey} direction={sortDir} onSort={handleSort} />
               </th>
-              <th className="px-3 py-2 text-right font-medium">
+              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">
                 <SortableHeader label="Avg" sortKey="avg" activeKey={sortKey} direction={sortDir} onSort={handleSort} />
               </th>
-              <th className="px-3 py-2 text-right font-medium">Form</th>
+              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Form</th>
             </tr>
           </thead>
           <tbody>
