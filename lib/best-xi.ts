@@ -28,10 +28,15 @@ const SLOT_LABELS: Record<string, string> = {
  * flex) so each pick never blocks a better later option — the standard greedy-exchange
  * ordering for this kind of superset-eligibility assignment problem.
  */
-export function computeBestXI(teams: GameweekTeam[]): BestXISlot[] {
-  const candidates: BestXICandidate[] = teams.flatMap((team) =>
-    team.starters.map((s) => ({ ...s, roster_id: team.roster_id, manager_name: team.manager_name }))
-  );
+export function computeBestXI(
+  teams: GameweekTeam[],
+  excludedPlayerIds: ReadonlySet<string> = new Set()
+): BestXISlot[] {
+  const candidates: BestXICandidate[] = teams
+    .flatMap((team) =>
+      team.starters.map((s) => ({ ...s, roster_id: team.roster_id, manager_name: team.manager_name }))
+    )
+    .filter((c) => !excludedPlayerIds.has(c.player_id));
 
   const used = new Set<string>();
   const result: BestXISlot[] = [];

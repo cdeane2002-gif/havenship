@@ -2,6 +2,7 @@ import { LEAGUE_ID, getLeague, getSeasonState } from "@/lib/sleeper";
 import { getAvailableWeeks, getGameweekData } from "@/lib/gameweek";
 import { getLiveGameweekData } from "@/lib/gameweek-live";
 import { computeBestXI } from "@/lib/best-xi";
+import { getBonusPlayersForWeek } from "@/lib/house-rule-bonuses";
 import { PlayerLink } from "@/components/PlayerLink";
 
 export default async function BestXIPage({
@@ -53,7 +54,15 @@ export default async function BestXIPage({
   const gameweek = isLiveWeek
     ? (await getLiveGameweekData(LEAGUE_ID, league.season, week)) ?? getGameweekData(league.season, week)
     : getGameweekData(league.season, week);
-  const slots = gameweek ? computeBestXI(gameweek.matchups.flatMap((m) => m.teams)) : [];
+  // Players whose score includes a house-rule bonus (e.g. +100 goal + red card) are left out —
+  // that inflated total isn't a genuine gameweek performance.
+  const bonusPlayers = getBonusPlayersForWeek(league.season, week);
+  const slots = gameweek
+    ? computeBestXI(
+        gameweek.matchups.flatMap((m) => m.teams),
+        new Set(bonusPlayers.map((b) => b.playerId))
+      )
+    : [];
   const totalPoints = slots.reduce((sum, s) => sum + s.candidate.points, 0);
   const topScorerId =
     slots.length > 0
@@ -73,6 +82,11 @@ export default async function BestXIPage({
           {" "}
           {totalPoints.toFixed(2)} combined points.
         </p>
+        {bonusPlayers.length > 0 && (
+          <p className="mt-1 text-xs text-fg-muted">
+            Excludes {bonusPlayers.map((b) => `${b.playerName} (${b.rule} bonus)`).join(", ")}.
+          </p>
+        )}
       </header>
 
       <div className="mb-6 flex flex-wrap gap-1.5">
